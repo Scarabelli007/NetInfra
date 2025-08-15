@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infranet - Soluções em Infraestrutura de Rede</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'custom-red-dark': '#b91c1c',
+                        'custom-red-medium': '#dc2626',
+                        'custom-red-light': '#ef4444',
+                        'custom-black-dark': '#111827',
+                        'custom-gray-medium': '#4b5563',
+                        'custom-white': '#f9fafb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Oculta o menu suspenso por padrão */
+        .dropdown-menu {
+            display: none;
+        }
+
+        /* Mostra o menu suspenso quando a classe 'active' é adicionada */
+        .dropdown.active .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="bg-custom-white text-custom-black-dark">
+    <!-- Header -->
+    <header class="bg-white shadow-lg fixed top-0 w-full z-50">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <!-- Infranet Logo -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-custom-red-dark">
+                    <path d="M4 14v4a2 2 0 0 0 2 2h4" />
+                    <path d="M20 14v4a2 2 0 0 1-2 2h-4" />
+                    <path d="M14 10V6a2 2 0 0 1 2-2h4" />
+                    <path d="M10 10V6a2 2 0 0 0-2-2H4" />
+                    <path d="M14 10h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2z" />
+                </svg>
+                <span class="text-2xl font-bold text-custom-black-dark cursor-pointer" onclick="showPage('home-page')">Infranet</span>
+            </div>
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="#" onclick="showPage('home-page')" class="hover:text-custom-red-medium transition-colors duration-300">Home</a>
+                <a href="#" onclick="showPage('quemsomos-page')" class="hover:text-custom-red-medium transition-colors duration-300">Quem Somos</a>
+                <!-- Adiciona event listeners para controlar o menu suspenso -->
+                <div class="relative dropdown" onmouseover="showDropdown(this)" onmouseout="hideDropdown(this)">
+                    <button class="flex items-center hover:text-custom-red-medium transition-colors duration-300">
+                        Nossos Serviços
+                        <svg xmlns="http://www.w3.org/2000/svg" class="ml-2 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu absolute bg-white shadow-lg rounded-md mt-2 w-56 py-2">
+                        <a href="#" onclick="showPage('manutencao-page')" class="block px-4 py-2 text-sm text-custom-black-dark hover:bg-gray-200">Manutenção de Computadores</a>
+                        <a href="#" onclick="showPage('implementacao-page')" class="block px-4 py-2 text-sm text-custom-black-dark hover:bg-gray-200">Implementação de Workstations</a>
+                        <a href="#" onclick="showPage('infraestrutura-page')" class="block px-4 py-2 text-sm text-custom-black-dark hover:bg-gray-200">Infraestrutura de Redes</a>
+                        <a href="#" onclick="showPage('cftv-page')" class="block px-4 py-2 text-sm text-custom-black-dark hover:bg-gray-200">Sistemas de CFTV</a>
+                    </div>
+                </div>
+                <a href="#" onclick="showPage('contato-page')" class="hover:text-custom-red-medium transition-colors duration-300">Contato</a>
+                <a href="#" onclick="showPage('quemsomos-page')" class="hover:text-custom-red-medium transition-colors duration-300">Sobre Nós</a>
+                <a href="#" onclick="showPage('trabalheconosco-page')" class="hover:text-custom-red-medium transition-colors duration-300">Trabalhe Conosco</a>
+                <button class="bg-custom-red-light text-white px-4 py-2 rounded-lg hover:bg-custom-red-medium transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+                        <path d="M10 10L17 17" />
+                        <path d="M10 17L17 10" />
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu Button -->
+            <div class="lg:hidden">
+                <button class="text-custom-red-dark">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="4" y1="18" x2="20" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mt-20">
+        <!-- Main content container. Only one of these will be visible at a time. -->
+        
+        <!-- Home Page Content -->
+        <div id="home-page" class="page-content">
+            <!-- Hero Section -->
+            <section id="hero" class="relative bg-custom-red-dark text-white text-center py-32">
+                <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://imgs.search.brave.com/BG6RcX5g4hRDw2M3Xn-qTgJb5HMIefsQHuR2BApR5ic/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aGV2/YWxsZXkuZXMvd3AtY29udGVudC91cGxvYWRzLzIwMTkvMDQvaGFjZXItZW1wcmVzYS1mZWxpei5qcGc');"></div>
+                <div class="relative container mx-auto px-6">
+                    <h1 class="text-4xl md:text-6xl font-bold">InfraTech - Serviços de Infraestrutura de Rede</h1>
+                    <p class="mt-4 text-xl md:text-2xl">Soluções completas para a sua empresa</p>
+                    <a href="#" onclick="showPage('contato-page')" class="mt-8 inline-block bg-custom-red-light text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-custom-red-medium transition-colors duration-300">Entre em Contato</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Quem Somos Page Content -->
+        <div id="quemsomos-page" class="page-content hidden">
+            <section class="py-16 md:py-24 bg-custom-white">
+                <div class="container mx-auto px-6 text-center">
+                    <button onclick="showPage('home-page')" class="bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300 mb-8 flex items-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        Voltar
+                    </button>
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                        <div class="lg:w-1/2">
+                            <h2 class="text-3xl md:text-4xl font-bold text-custom-black-dark mb-4">Quem Somos?</h2>
+                            <p class="text-lg text-custom-gray-medium mb-6">
+                                Somos a Infranet, especialistas na implementação de workstations, manutenção de computadores, infraestrutura de redes e sistemas de monitoramento CFTV.
+                            </p>
+                            <p class="text-lg text-custom-gray-medium">
+                                Com expertise em otimização de espaços de trabalho, conectividade avançada e segurança ininterrupta, estamos comprometidos em alavancar a funcionalidade e eficiência dos ambientes corporativos.
+                            </p>
+                        </div>
+                        <div class="lg:w-1/2 flex justify-center flex-col items-center">
+                             <img src="https://imgs.search.brave.com/BG6RcX5g4hRDw2M3Xn-qTgJb5HMIefsQHuR2BApR5ic/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aGV2/YWxsZXkuZXMvd3At/Y29udGVudC91cGxv/YWRzLzIwMTkvMDQv/aGFjZXItZW1wcmVz/YS1mZWxpei5qcGc">
+                            <p class="mt-2 text-sm text-custom-gray-medium"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-16 md:py-24 bg-gray-100">
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col lg:flex-row-reverse items-center justify-center gap-12">
+                        <div class="lg:w-1/2">
+                            <h2 class="text-3xl md:text-4xl font-bold text-custom-black-dark mb-4">Organização e Planejamento</h2>
+                            <p class="text-lg text-custom-gray-medium mb-6">
+                                Contamos com profissionais altamente especializados, seguindo abordagem organizada e um planejamento meticuloso em cada projeto que abraçamos. Desde a concepção até a conclusão, nossa equipe dedicada trabalha em harmonia para garantir que cada detalhe seja cuidadosamente considerado.
+                            </p>
+                            <p class="text-lg text-custom-gray-medium">
+                                Combinamos perspicácia técnica, coordenação eficiente e execução impecável, assegurando que seus projetos estejam em mãos capazes e comprometidas com a excelência.
+                            </p>
+                        </div>
+                        <div class="lg:w-1/2 flex justify-center flex-col items-center">
+                            <img src="https://imgs.search.brave.com/LTQ2CwEQTQDUofhMTxvdWL4RSpwMMxbgc__np-j0sfA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTM1/NjM4Njk0MS9wdC9m/b3RvL21hdHVyZS1t/YW4tbG9va2luZy1h/dC1hLWRpZ2l0YWwt/dGFibGV0LXRoYXQt/YS1jb2xsZWFndWUt/aXMtc2hvd2luZy1h/dC13b3JrLmpwZz9z/PTYxMng2MTImdz0w/Jms9MjAmYz1RNkNX/OTFxSFFqX0xhOHhx/Vjh1bHN5bDdDM3JV/ZWpBN01zTkF2eVBm/c2hnPQ" alt="Imagem IA de planejamento de rede" class="rounded-lg shadow-xl max-w-full h-auto">
+                            <p class="mt-2 text-sm text-custom-gray-medium"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- Service Pages Content -->
+        <div id="manutencao-page" class="page-content hidden">
+            <section class="py-16 md:py-24 bg-custom-white">
+                <div class="container mx-auto px-6 text-center">
+                    <button onclick="showPage('home-page')" class="bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300 mb-8 flex items-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        Voltar
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-custom-black-dark mb-8">Manutenção de Computadores</h2>
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                        <div class="lg:w-1/2">
+                             <img src="https://imgs.search.brave.com/HIFce-u-8W5nYK3GRV_A9gNOvo3-_Fp27jDkpEhEsSo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly80aW5m/cmEuY29tLmJyL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDIyLzEx/L2ltYWdlMS5qcGc" alt="Imagem de manutenção de computadores" class="rounded-lg shadow-xl max-w-full h-auto">
+                             <p class="mt-2 text-sm text-custom-gray-medium"></p>
+                        </div>
+                        <div class="lg:w-1/2 text-left">
+                            <p class="text-lg text-custom-gray-medium mb-6">
+                                Garantimos operações sem interrupções ao cuidar do hardware, software e solucionar problemas com eficiência. Mantenha seus sistemas funcionando perfeitamente para focar no crescimento dos negócios.
+                            </p>
+                            <a href="#" onclick="showPage('contato-page')" class="inline-block bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300">Entre em Contato</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="implementacao-page" class="page-content hidden">
+            <section class="py-16 md:py-24 bg-custom-white">
+                <div class="container mx-auto px-6 text-center">
+                    <button onclick="showPage('home-page')" class="bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300 mb-8 flex items-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        Voltar
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-custom-black-dark mb-8">Implementação de Workstations</h2>
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                        <div class="lg:w-1/2">
+                             <img src="https://imgs.search.brave.com/xyKXwx7y257nIJILoVG75XnOvC4J_dkxf6cKFKDH4HI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTcx/NDc3MDUzNy9waG90/by9jcmVhdGl2ZS1k/aXJlY3Rvci1wcmVz/ZW50aW5nLWlkZWFz/LXRvLXRlYW0taW4t/bWVldGluZy1yb29t/LmpwZz9zPTYxMng2/MTImdz0wJms9MjAm/Yz1wZVNfOVNSd2RC/T2JqczRDY3FXcFI4/a2NzenBMbnFDQzds/ZUhXdG1la3pNPQ" alt="Imagem de implementação de workstations" class="rounded-lg shadow-xl max-w-full h-auto">
+                             <p class="mt-2 text-sm text-custom-gray-medium"></p>
+                        </div>
+                        <div class="lg:w-1/2 text-left">
+                            <p class="text-lg text-custom-gray-medium mb-6">
+                                A implementação de workstations abrange a organização física do espaço de trabalho, incluindo o arranjo ergonômico das mesas, disposição dos computadores, posicionamento adequado de periféricos, organização de cabos e ajustes ergonômicos para garantir um ambiente confortável e produtivo para os usuários.
+                            </p>
+                            <a href="#" onclick="showPage('contato-page')" class="inline-block bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300">Entre em Contato</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="infraestrutura-page" class="page-content hidden">
+            <section class="py-16 md:py-24 bg-custom-white">
+                <div class="container mx-auto px-6 text-center">
+                    <button onclick="showPage('home-page')" class="bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300 mb-8 flex items-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        Voltar
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-custom-black-dark mb-8">Infraestrutura de Redes</h2>
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                        <div class="lg:w-1/2">
+                            <img src="https://media.discordapp.net/attachments/1312568828915482747/1405701220043329767/image.png?ex=689fc8c7&is=689e7747&hm=d1a2b77439c7abc27a6c33578101422e29be510e9179829b2428aa6f3ef37bb8&=&format=webp&quality=lossless" alt="Imagem de infraestrutura de redes" class="rounded-lg shadow-xl max-w-full h-auto">
+                            <p class="mt-2 text-sm text-custom-gray-medium"></p>
+                        </div>
+                        <div class="lg:w-1/2 text-left">
+                            <p class="text-lg text-custom-gray-medium mb-6">
+                                A infraestrutura de redes é o conjunto de hardware, software, cabeamento e protocolos interconectados que possibilitam uma comunicação eficiente e segura entre dispositivos, permitindo o compartilhamento de informações e recursos em um ambiente tecnológico interligado.
+                            </p>
+                            <a href="#" onclick="showPage('contato-page')" class="inline-block bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300">Entre em Contato</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="cftv-page" class="page-content hidden">
+            <section class="py-16 md:py-24 bg-custom-white">
+                <div class="container mx-auto px-6 text-center">
+                    <button onclick="showPage('home-page')" class="bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300 mb-8 flex items-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        Voltar
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-custom-black-dark mb-8">Sistemas de CFTV</h2>
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                        <div class="lg:w-1/2">
+                            <img src="https://imgs.search.brave.com/n1vuUlpwWpuctnhttoCdXwBi4UUQZO77D9HDG7m7J28/rs:fit:860:0:0:0/g:ce/aHR0cDovL2dydXBv/cHJvc2VnLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMjAyMS8w/MS8yMDIwLTEyLTE2/LWVxdWlwYW1lbnRv/cy1kby1zaXN0ZW1h/LWNmdHYuanBn" alt="Imagem de sistemas de CFTV" class="rounded-lg shadow-xl max-w-full h-auto">
+                            <p class="mt-2 text-sm text-custom-gray-medium"></p>
+                        </div>
+                        <div class="lg:w-1/2 text-left">
+                            <p class="text-lg text-custom-gray-medium mb-6">
+                                Um sistema de CFTV, ou Circuito Fechado de Televisão, é uma rede de câmeras interligadas que monitoram e gravam áreas específicas em tempo real, proporcionando vigilância e segurança visual para diversos ambientes de sua empresa.
+                            </p>
+                            <a href="#" onclick="showPage('contato-page')" class="inline-block bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300">Entre em Contato</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page Content -->
+        <div id="contato-page" class="page-content hidden">
+            <section class="py-16 md:py-24 bg-gray-100">
+                <div class="container mx-auto px-6 text-center">
+                    <button onclick="showPage('home-page')" class="bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300 mb-8 flex items-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        Voltar
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-custom-black-dark mb-8">Contato</h2>
+                    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-xl">
+                        <p class="text-lg text-custom-gray-medium mb-4">Entre em contato conosco para saber mais sobre nossos serviços.</p>
+                        <form onsubmit="return false;" class="space-y-4">
+                            <div>
+                                <label for="name" class="sr-only">Nome</label>
+                                <input type="text" id="name" name="name" placeholder="Seu Nome" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-custom-red-light">
+                            </div>
+                            <div>
+                                <label for="email" class="sr-only">Email</label>
+                                <input type="email" id="email" name="email" placeholder="Seu Email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-custom-red-light">
+                            </div>
+                            <div>
+                                <label for="message" class="sr-only">Mensagem</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Sua Mensagem" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-custom-red-light"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300">Enviar Mensagem</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Trabalhe Conosco Page Content -->
+        <div id="trabalheconosco-page" class="page-content hidden">
+            <section class="py-16 md:py-24 bg-gray-100">
+                <div class="container mx-auto px-6 text-center">
+                    <button onclick="showPage('home-page')" class="bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300 mb-8 flex items-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                        Voltar
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-custom-black-dark mb-8">Trabalhe Conosco</h2>
+                    <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-xl">
+                        <p class="text-lg text-custom-gray-medium mb-4">Envie seu currículo para fazer parte da nossa equipe.</p>
+                        <form onsubmit="return false;" class="space-y-4">
+                            <div>
+                                <label for="resume-name" class="sr-only">Nome</label>
+                                <input type="text" id="resume-name" name="name" placeholder="Seu Nome Completo" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-custom-red-light">
+                            </div>
+                            <div>
+                                <label for="resume-email" class="sr-only">Email</label>
+                                <input type="email" id="resume-email" name="email" placeholder="Seu Email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-custom-red-light">
+                            </div>
+                            <div>
+                                <label for="resume-file" class="sr-only">Currículo</label>
+                                <input type="file" id="resume-file" name="resume" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-custom-red-light">
+                            </div>
+                            <button type="submit" class="w-full bg-custom-red-light text-white px-6 py-3 rounded-lg font-semibold hover:bg-custom-red-medium transition-colors duration-300">Enviar Currículo</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-custom-red-dark text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center space-x-4 mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-white animate-spin">
+                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                </svg>
+                <span class="text-xl font-semibold">Infranet - 2025</span>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Função para mostrar a página correspondente
+        function showPage(pageId) {
+            // Esconde todas as seções de conteúdo
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            // Mostra a seção de conteúdo solicitada
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo(0, 0); // Rola para o topo da página
+            }
+        }
+
+        // Variável para armazenar o ID do temporizador do menu suspenso
+        let dropdownTimeout;
+
+        // Função para mostrar o menu suspenso
+        function showDropdown(element) {
+            clearTimeout(dropdownTimeout);
+            element.classList.add('active');
+        }
+
+        // Função para ocultar o menu suspenso com atraso
+        function hideDropdown(element) {
+            dropdownTimeout = setTimeout(() => {
+                element.classList.remove('active');
+            }, 300); // 300ms de atraso
+        }
+
+        // Inicia com a página inicial visível
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home-page');
+        });
+    </script>
+</body>
+
+</html>
